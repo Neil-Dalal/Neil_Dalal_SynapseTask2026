@@ -1,0 +1,48 @@
+grid = [
+    [1, 0, 0, 0, 1],
+    [1, 0, 1, 1, 1],
+    [1, 1, 0, 1, 1],
+    [1, 0, 1, 1, 0],
+    [0, 1, 0, 1, 1],
+]
+ 
+m = 3
+n = len(grid)
+r = m // 2   # how far the square extends from its center
+ 
+best_count = -1
+best_x = -1
+best_y = -1
+best_coords = []
+ 
+# try every possible center
+for i in range(r, n - r):        # i = row
+    for j in range(r, n - r):    # j = col
+        if grid[i][j] != 1:
+            continue             # center must be a criminal
+ 
+        count = 0
+        coords = []
+ 
+        # scan the m x m square around (i, j)
+        for di in range(-r, r + 1):
+            for dj in range(-r, r + 1):
+                ni = i + di
+                nj = j + dj
+                if grid[ni][nj] == 1:
+                    count += 1
+                    x = nj
+                    y = n - 1 - ni
+                    coords.append((x, y))
+ 
+        if count > best_count:
+            best_count = count
+            best_x = j
+            best_y = n - 1 - i
+            best_coords = coords
+ 
+print("Best launch coordinate:", (best_x, best_y))
+print("Maximum criminals captured:", best_count)
+print("Coordinates of criminals in the selected region:")
+for c in best_coords:
+    print(" ", c)

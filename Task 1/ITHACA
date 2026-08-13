@@ -1,0 +1,20 @@
+s = input("Enter the word: ")
+target = "ITHACA"
+
+ct = 0
+ls = []
+flag = False
+
+for c in s.upper():
+    ct += 1
+    if c in target and ls.count(c) < target.count(c):
+        ls.append(c)
+    
+    if len(ls) == len(target):
+        flag = True
+        break
+
+if flag:
+    print(f"Found at step {ct}")
+else:
+    print("-1")
